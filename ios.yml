@@ -1,0 +1,21 @@
+name: Prism Music iOS
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [device, simulator]
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash build-ios.sh ${{ matrix.target }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Prism-iOS-${{ matrix.target }}
+          path: |
+            output/iphoneos/*.ipa
+            output/iphonesimulator/*.zip
+          if-no-files-found: error
